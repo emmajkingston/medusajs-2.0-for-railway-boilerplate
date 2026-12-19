@@ -35,7 +35,7 @@ export default function Hero() {
             Shop the gear
           </LocalizedClientLink>
           <a href={BRAND.phoneHref} className="btn-ghost">
-            Ask an instructor
+            Ask James
           </a>
         </div>
       </div>

@@ -24,7 +24,7 @@ export default async function Nav() {
             href={BRAND.phoneHref}
             className="hover:text-glow transition-colors"
           >
-            Ask an instructor · {BRAND.phone}
+            Ask James · {BRAND.phone}
           </a>
         </div>
       </div>

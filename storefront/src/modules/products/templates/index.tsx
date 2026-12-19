@@ -48,7 +48,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           >
             <ProductActionsWrapper id={product.id} region={region} />
           </Suspense>
-          <AskInstructor />
+          <AskJames />
           <ProductTabs product={product} />
         </div>
       </div>
@@ -65,11 +65,11 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
 }
 
 /** Every product page offers the one thing a warehouse site cannot. */
-const AskInstructor = () => (
+const AskJames = () => (
   <div className="bg-abyss-900 text-white p-6 flex flex-col gap-2">
     <span className="eyebrow text-glow">Not sure it fits your diving?</span>
     <p className="text-abyss-300 text-sm leading-relaxed">
-      Talk it through with an instructor before you buy: burn times, travel
+      Talk it through with James before you buy: burn times, travel
       rules, what pairs with your rig.
     </p>
     <a

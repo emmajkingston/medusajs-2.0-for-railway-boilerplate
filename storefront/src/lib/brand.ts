@@ -6,15 +6,15 @@ export const BRAND = {
   tagline: "Technical diving gear, chosen by people who dive it.",
   heroTitle: "Gear for the dive past the daylight.",
   heroText:
-    "Scooters, primary lights and heating for technical, cave and rebreather divers. A short list, picked by instructors who dive it.",
+    "DPVs, primary lights and heating for technical, cave and rebreather divers. A short list, picked by James Bock, who dives it.",
   phone: "+1 602 363 9041",
   phoneHref: "tel:+16023639041",
   email: "james@bocktechnical.com",
   location: "Phoenix, Arizona",
   promises: [
     {
-      label: "Ask an instructor",
-      text: "Not sure which light or scooter fits your diving? Call before you buy.",
+      label: "Ask James",
+      text: "Not sure which light or DPV fits your diving? Call before you buy.",
     },
     {
       label: "Ships from the brands",
@@ -29,7 +29,7 @@ export const BRAND = {
 
 /** Short descriptions for the category tiles, keyed by category handle. */
 export const CATEGORY_BLURBS: Record<string, string> = {
-  scooters: "DPVs for long cave and wreck penetrations",
+  dpvs: "For long cave and wreck penetrations",
   lights: "Primary canisters, backups and handhelds",
   heating: "Heated vests, batteries and controllers",
   accessories: "Mounts, navigation and the small stuff",
