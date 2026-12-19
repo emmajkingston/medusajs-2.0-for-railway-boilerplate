@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { Heading, Text } from "@medusajs/ui"
+import { Text } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type ProductInfoProps = {
@@ -21,13 +21,12 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
         {product.subtitle && (
           <span className="eyebrow text-glow-deep">{product.subtitle}</span>
         )}
-        <Heading
-          level="h2"
+        <h1
           className="display text-4xl small:text-5xl text-abyss-900"
           data-testid="product-title"
         >
           {product.title}
-        </Heading>
+        </h1>
 
         <Text
           className="text-base text-abyss-700 leading-relaxed whitespace-pre-line"
