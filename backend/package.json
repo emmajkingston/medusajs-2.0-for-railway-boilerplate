@@ -1,0 +1,71 @@
+{
+  "name": "medusa-2.0-boilerplate-backend",
+  "version": "0.0.2",
+  "description": "A Prebaked Medusa 2.0 backend",
+  "author": "Rasmus Puls",
+  "license": "MIT",
+  "keywords": [
+    "sqlite",
+    "postgres",
+    "typescript",
+    "ecommerce",
+    "headless",
+    "medusa"
+  ],
+  "scripts": {
+    "build": "medusa build && node src/scripts/postBuild.js",
+    "seed": "medusa exec ./src/scripts/seed.ts",
+    "ib": "node src/scripts/prepare-migrations.js && init-backend",
+    "start": "node src/scripts/prepare-migrations.js && init-backend && cd .medusa/server && medusa start --verbose",
+    "dev": "medusa develop",
+    "email:dev": "email dev --dir=./src/modules/email-notifications/templates --port=3002"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.23.2",
+    "@medusajs/admin-shared": "2.23.2",
+    "@medusajs/cli": "2.23.2",
+    "@medusajs/dashboard": "2.23.2",
+    "@medusajs/draft-order": "2.23.2",
+    "@medusajs/framework": "2.23.2",
+    "@medusajs/icons": "2.23.2",
+    "@medusajs/medusa": "2.23.2",
+    "@medusajs/notification-sendgrid": "2.23.2",
+    "@medusajs/payment-stripe": "2.23.2",
+    "@medusajs/ui": "4.3.2",
+    "@medusajs/workflow-engine-redis": "2.23.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@react-email/render": "^2.3.1",
+    "@rokmohar/medusa-plugin-meilisearch": "2.5.0",
+    "@tanstack/react-query": "5.107.1",
+    "medusajs-launch-utils": "0.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-email": "^6.11.19",
+    "react-i18next": "18.0.1",
+    "react-router-dom": "7.18.5",
+    "resend": "6.43.1",
+    "ssh2": "1.17.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.23.2",
+    "@swc/core": "1.16.30",
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ssh2": "1.15.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "pnpm": {
+    "neverBuiltDependencies": [
+      "cpu-features",
+      "ssh2"
+    ]
+  },
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.22",
+    "pnpm": ">=9"
+  }
+}
