@@ -1,5 +1,12 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
+import "@fontsource/archivo/400.css"
+import "@fontsource/archivo/500.css"
+import "@fontsource/archivo/700.css"
+import "@fontsource/archivo-narrow/600.css"
+import "@fontsource/archivo-narrow/700.css"
+import "@fontsource/ibm-plex-mono/400.css"
+import "@fontsource/ibm-plex-mono/500.css"
 import "styles/globals.css"
 
 export const metadata: Metadata = {
@@ -20,7 +27,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
         {/* The UCP profile, for AI agents. See src/app/.well-known/ucp. */}
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
-      <body>
+      <body className="font-sans bg-sand-50 text-abyss-900 antialiased">
         <main className="relative">{props.children}</main>
       </body>
     </html>

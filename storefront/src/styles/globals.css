@@ -110,3 +110,28 @@
     @apply text-[32px] leading-[44px] font-semibold;
   }
 }
+
+/* ---- Dive shop brand layer ---------------------------------------------- */
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em];
+  }
+  .display {
+    @apply font-display font-bold uppercase leading-[0.95] tracking-[-0.01em];
+  }
+  .btn-glow {
+    @apply inline-flex items-center gap-2 bg-glow text-abyss-950 font-display font-bold uppercase tracking-wide px-6 py-3 transition-colors hover:bg-white;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border border-white/40 text-white font-display font-bold uppercase tracking-wide px-6 py-3 transition-colors hover:border-glow hover:text-glow;
+  }
+  /* Depth-gauge tick rail, echoing the instructor site */
+  .depth-rule {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.35) 0 1px,
+      transparent 1px 12px
+    );
+    @apply h-2;
+  }
+}

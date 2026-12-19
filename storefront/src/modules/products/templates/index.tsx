@@ -8,6 +8,7 @@ import ProductInfo from "@modules/products/templates/product-info"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
 import { notFound } from "next/navigation"
 import ProductActionsWrapper from "./product-actions-wrapper"
+import { BRAND } from "@lib/brand"
 import { HttpTypes } from "@medusajs/types"
 
 type ProductTemplateProps = {
@@ -28,17 +29,14 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   return (
     <>
       <div
-        className="content-container flex flex-col small:flex-row small:items-start py-6 relative"
+        className="content-container grid grid-cols-1 small:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-10 small:gap-16 py-10 small:py-16 relative"
         data-testid="product-container"
       >
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-6">
-          <ProductInfo product={product} />
-          <ProductTabs product={product} />
-        </div>
-        <div className="block w-full relative">
+        <div className="w-full relative">
           <ImageGallery images={product?.images || []} />
         </div>
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
+        <div className="flex flex-col small:sticky small:top-32 small:self-start w-full gap-y-8">
+          <ProductInfo product={product} />
           <Suspense
             fallback={
               <ProductActions
@@ -50,6 +48,8 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           >
             <ProductActionsWrapper id={product.id} region={region} />
           </Suspense>
+          <AskInstructor />
+          <ProductTabs product={product} />
         </div>
       </div>
       <div
@@ -63,5 +63,22 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
     </>
   )
 }
+
+/** Every product page offers the one thing a warehouse site cannot. */
+const AskInstructor = () => (
+  <div className="bg-abyss-900 text-white p-6 flex flex-col gap-2">
+    <span className="eyebrow text-glow">Not sure it fits your diving?</span>
+    <p className="text-abyss-300 text-sm leading-relaxed">
+      Talk it through with an instructor before you buy: burn times, travel
+      rules, what pairs with your rig.
+    </p>
+    <a
+      href={BRAND.phoneHref}
+      className="font-mono text-white hover:text-glow transition-colors"
+    >
+      {BRAND.phone}
+    </a>
+  </div>
+)
 
 export default ProductTemplate

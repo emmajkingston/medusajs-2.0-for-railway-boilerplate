@@ -19,6 +19,23 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
+        abyss: {
+          950: "#050607",
+          900: "#0b0d0f",
+          800: "#15191c",
+          700: "#23292d",
+          500: "#5b666c",
+          300: "#a7b1b5",
+        },
+        sand: {
+          50: "#faf8f4",
+          100: "#f3efe7",
+          200: "#e7e0d3",
+        },
+        glow: {
+          DEFAULT: "#3ad6e6",
+          deep: "#0e8c99",
+        },
         grey: {
           0: "#FFFFFF",
           5: "#F9FAFB",
@@ -57,7 +74,10 @@ module.exports = {
         "3xl": "2rem",
       },
       fontFamily: {
+        display: ['"Archivo Narrow"', "Archivo", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
         sans: [
+          "Archivo",
           "Inter",
           "-apple-system",
           "BlinkMacSystemFont",

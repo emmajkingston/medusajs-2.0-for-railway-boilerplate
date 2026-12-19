@@ -1,5 +1,4 @@
 import { HttpTypes } from "@medusajs/types"
-import { Text } from "@medusajs/ui"
 
 import { getProductsList } from "@lib/data/products"
 import InteractiveLink from "@modules/common/components/interactive-link"
@@ -21,7 +20,7 @@ export default async function LatestProducts({
   region: HttpTypes.StoreRegion
 }) {
   const { response } = await getProductsList({
-    queryParams: { limit: 6 },
+    queryParams: { limit: 8 },
     countryCode,
   })
 
@@ -30,13 +29,16 @@ export default async function LatestProducts({
   }
 
   return (
-    <div className="content-container py-12 small:py-24">
-      <div className="flex justify-between mb-8">
-        <Text className="txt-xlarge">Latest products</Text>
+    <div className="content-container py-16 small:py-24">
+      <div className="flex items-end justify-between mb-10">
+        <div>
+          <span className="eyebrow text-glow-deep">What divers buy</span>
+          <h2 className="display text-4xl small:text-5xl mt-2">Top sellers</h2>
+        </div>
         <InteractiveLink href="/store">View all</InteractiveLink>
       </div>
       <ul
-        className="grid grid-cols-2 small:grid-cols-3 gap-x-6 gap-y-24 small:gap-y-36"
+        className="grid grid-cols-2 small:grid-cols-4 gap-x-4 gap-y-10"
         data-testid="latest-products"
       >
         {response.products.map((product) => (

@@ -1,9 +1,5 @@
 "use client"
 
-import Back from "@modules/common/icons/back"
-import FastDelivery from "@modules/common/icons/fast-delivery"
-import Refresh from "@modules/common/icons/refresh"
-
 import Accordion from "./accordion"
 import { HttpTypes } from "@medusajs/types"
 
@@ -14,7 +10,7 @@ type ProductTabsProps = {
 const ProductTabs = ({ product }: ProductTabsProps) => {
   const tabs = [
     {
-      label: "Product Information",
+      label: "Specifications",
       component: <ProductInfoTab product={product} />,
     },
     {
@@ -42,78 +38,52 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 }
 
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
+  const rows: [string, string | null | undefined][] = [
+    ["Brand", product.subtitle],
+    ["Model", product.title],
+    ["SKU", product.variants?.length === 1 ? product.variants[0].sku : null],
+    ["Material", product.material],
+    ["Weight", product.weight ? `${product.weight} g` : null],
+    [
+      "Dimensions",
+      product.length && product.width && product.height
+        ? `${product.length} x ${product.width} x ${product.height}`
+        : null,
+    ],
+    ["Origin", product.origin_country],
+  ]
+
   return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-2 gap-x-8">
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">Material</span>
-            <p>{product.material ? product.material : "-"}</p>
+    <dl className="py-6 font-mono text-sm divide-y divide-sand-200">
+      {rows
+        .filter(([, value]) => !!value)
+        .map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[8rem_1fr] gap-4 py-2">
+            <dt className="eyebrow text-abyss-500 pt-0.5">{label}</dt>
+            <dd className="text-abyss-900">{value}</dd>
           </div>
-          <div>
-            <span className="font-semibold">Country of origin</span>
-            <p>{product.origin_country ? product.origin_country : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Type</span>
-            <p>{product.type ? product.type.value : "-"}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">Weight</span>
-            <p>{product.weight ? `${product.weight} g` : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">Dimensions</span>
-            <p>
-              {product.length && product.width && product.height
-                ? `${product.length}L x ${product.width}W x ${product.height}H`
-                : "-"}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+        ))}
+    </dl>
   )
 }
 
+// Most orders drop-ship from the manufacturer, so this promises nothing about
+// delivery times or returns that the shop cannot control. Rewrite once the
+// real shipping and returns policies exist.
 const ShippingInfoTab = () => {
   return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-1 gap-y-8">
-        <div className="flex items-start gap-x-2">
-          <FastDelivery />
-          <div>
-            <span className="font-semibold">Fast delivery</span>
-            <p className="max-w-sm">
-              Your package will arrive in 3-5 business days at your pick up
-              location or in the comfort of your home.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Refresh />
-          <div>
-            <span className="font-semibold">Simple exchanges</span>
-            <p className="max-w-sm">
-              Is the fit not quite right? No worries - we&apos;ll exchange your
-              product for a new one.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Back />
-          <div>
-            <span className="font-semibold">Easy returns</span>
-            <p className="max-w-sm">
-              Just return your product and we&apos;ll refund your money. No
-              questions asked – we&apos;ll do our best to make sure your return
-              is hassle-free.
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="text-sm text-abyss-700 leading-relaxed py-6 flex flex-col gap-4">
+      <p>
+        Most gear ships directly from the manufacturer, so delivery times
+        vary by brand. Call or email for an estimate before you order.
+      </p>
+      <p>
+        In the Phoenix area? Call to arrange local pickup instead of shipping.
+      </p>
+      <p>
+        Questions about returns or warranty: call before sending anything
+        back, so we can route it to the right place.
+      </p>
     </div>
   )
 }

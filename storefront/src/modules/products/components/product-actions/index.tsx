@@ -175,7 +175,7 @@ export default function ProductActions({
           onClick={handleAddToCart}
           disabled={!inStock || !selectedVariant || !!disabled || isAdding}
           variant="primary"
-          className="w-full h-10"
+          className="w-full h-12 rounded-none bg-abyss-900 hover:bg-glow-deep font-display uppercase tracking-wide text-base shadow-none"
           isLoading={isAdding}
           data-testid="add-product-button"
         >
