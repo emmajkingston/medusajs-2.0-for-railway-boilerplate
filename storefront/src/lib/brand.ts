@@ -4,7 +4,7 @@
  */
 export const BRAND = {
   tagline: "Technical diving gear, chosen by people who dive it.",
-  heroTitle: "Gear for the dive past the daylight.",
+  heroTitle: "Gear for the dive that goes further.",
   heroText:
     "DPVs, primary lights and heating for technical, cave and rebreather divers. A short list, picked by James Bock, who dives it.",
   phone: "+1 602 363 9041",
