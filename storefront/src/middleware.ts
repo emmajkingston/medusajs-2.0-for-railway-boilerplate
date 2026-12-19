@@ -212,6 +212,6 @@ export const config = {
   // file name instead, so a 307 to /gb/feeds/... would answer Merchant Center
   // with a 404 page.
   matcher: [
-    "/((?!api|_next/static|favicon.ico|sitemap.xml|robots.txt|llms.txt|opengraph-image|\\.well-known/|ucp/|buy/|feeds/|.*\\.png|.*\\.jpg|.*\\.gif|.*\\.svg).*)",
+    "/((?!api|_next/static|favicon.ico|sitemap.xml|robots.txt|llms.txt|opengraph-image|\\.well-known/|ucp/|buy/|feeds/|img/|.*\\.webp|.*\\.png|.*\\.jpg|.*\\.gif|.*\\.svg).*)",
   ],
 }

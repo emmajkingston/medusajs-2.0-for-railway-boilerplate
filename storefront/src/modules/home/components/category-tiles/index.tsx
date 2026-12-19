@@ -28,12 +28,15 @@ export default async function CategoryTiles({
     categories.map(async (category) => {
       const { response } = await getProductsList({
         queryParams: {
-          limit: 1,
+          limit: 6,
           category_id: [category.id],
         } as HttpTypes.StoreProductListParams,
         countryCode,
       })
-      return { category, product: response.products[0] }
+      // Some products have no photo yet, so show the first one that does.
+      const product =
+        response.products.find((p) => p.thumbnail) || response.products[0]
+      return { category, product }
     })
   )
 
@@ -65,7 +68,7 @@ export default async function CategoryTiles({
                     alt=""
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-contain p-8 transition-transform duration-500 group-hover:scale-105"
+                    className="object-contain p-8 mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
                   />
                 )}
                 <span className="absolute top-4 left-4 eyebrow text-abyss-500">
