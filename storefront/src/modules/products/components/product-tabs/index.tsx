@@ -2,6 +2,7 @@
 
 import Accordion from "./accordion"
 import { HttpTypes } from "@medusajs/types"
+import { parseDescription } from "@lib/util/product-description"
 
 type ProductTabsProps = {
   product: HttpTypes.StoreProduct
@@ -21,7 +22,7 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 
   return (
     <div className="w-full">
-      <Accordion type="multiple">
+      <Accordion type="multiple" defaultValue={["Specifications"]}>
         {tabs.map((tab, i) => (
           <Accordion.Item
             key={i}
@@ -40,7 +41,7 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
   const rows: [string, string | null | undefined][] = [
     ["Brand", product.subtitle],
-    ["Model", product.title],
+    ...parseDescription(product.description).specs,
     ["SKU", product.variants?.length === 1 ? product.variants[0].sku : null],
     ["Material", product.material],
     ["Weight", product.weight ? `${product.weight} g` : null],
@@ -57,8 +58,8 @@ const ProductInfoTab = ({ product }: ProductTabsProps) => {
     <dl className="py-6 font-mono text-sm divide-y divide-sand-200">
       {rows
         .filter(([, value]) => !!value)
-        .map(([label, value]) => (
-          <div key={label} className="grid grid-cols-[8rem_1fr] gap-4 py-2">
+        .map(([label, value], i) => (
+          <div key={`${label}-${i}`} className="grid grid-cols-[8rem_1fr] gap-4 py-2">
             <dt className="eyebrow text-abyss-500 pt-0.5">{label}</dt>
             <dd className="text-abyss-900">{value}</dd>
           </div>
