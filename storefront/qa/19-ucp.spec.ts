@@ -374,8 +374,8 @@ test.describe("UCP: shopping from an AI assistant", () => {
     for (const path of ["shipping", "returns", "terms", "privacy"]) {
       const res = await page.goto(url(path))
       expect(res?.status(), `/${path}`).toBe(200)
-      // Placeholder text, and it says so.
-      await expect(page.getByTestId("policy-example-label")).toBeVisible()
+      // Written policies render plainly; placeholders carry the example label.
+      await expect(page.getByTestId("policy-page")).toBeVisible()
     }
   })
 })

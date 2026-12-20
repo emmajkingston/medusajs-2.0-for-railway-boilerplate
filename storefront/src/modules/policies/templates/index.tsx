@@ -15,7 +15,7 @@ import { Heading, Text } from "@medusajs/ui"
  * showing delivery prices at checkout. Everything a store decides for itself
  * is a bracketed note saying what belongs there. To write your own, replace
  * the sections in the page files under src/app/[countryCode]/(main)/ and drop
- * the `example` banner from <PolicyPage>.
+ * the `example` prop from <PolicyPage>: without it the page renders plainly.
  */
 
 export const PolicyPage = ({
@@ -25,7 +25,7 @@ export const PolicyPage = ({
 }: {
   title: string
   /** What the store owner replaces this page with, for the example banner. */
-  example: string
+  example?: string
   children: React.ReactNode
 }) => (
   <div className="content-container py-12 small:py-16">
@@ -36,26 +36,30 @@ export const PolicyPage = ({
       <Heading level="h1" className="text-3xl leading-10 font-normal">
         {title}
       </Heading>
-      <section
-        aria-label="Example page"
-        className="rounded-lg border-2 border-dashed border-ui-border-strong bg-ui-bg-subtle"
-      >
-        <div className="flex flex-wrap items-center gap-x-2 border-b-2 border-dashed border-ui-border-strong px-6 py-3">
-          <LightBulb className="text-ui-fg-muted shrink-0" />
-          <Text
-            size="small"
-            leading="compact"
-            className="text-ui-fg-subtle uppercase tracking-wider"
-            data-testid="policy-example-label"
-          >
-            Example page
-          </Text>
-          <Text size="small" leading="compact" className="text-ui-fg-muted">
-            replace it with {example}
-          </Text>
-        </div>
-        <div className="flex flex-col gap-y-6 px-6 py-6">{children}</div>
-      </section>
+      {example ? (
+        <section
+          aria-label="Example page"
+          className="rounded-lg border-2 border-dashed border-ui-border-strong bg-ui-bg-subtle"
+        >
+          <div className="flex flex-wrap items-center gap-x-2 border-b-2 border-dashed border-ui-border-strong px-6 py-3">
+            <LightBulb className="text-ui-fg-muted shrink-0" />
+            <Text
+              size="small"
+              leading="compact"
+              className="text-ui-fg-subtle uppercase tracking-wider"
+              data-testid="policy-example-label"
+            >
+              Example page
+            </Text>
+            <Text size="small" leading="compact" className="text-ui-fg-muted">
+              replace it with {example}
+            </Text>
+          </div>
+          <div className="flex flex-col gap-y-6 px-6 py-6">{children}</div>
+        </section>
+      ) : (
+        <div className="flex flex-col gap-y-6">{children}</div>
+      )}
     </div>
   </div>
 )
